@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090611">
+<meta name="description" content="DADA AI 2.4 - kişisel yapay zekâ asistanın">
+<title>DADA AI 2.4</title>
+<style>
+:root{color-scheme:dark;--bg:#080610;--panel:#120c1e;--panel2:#191027;--line:#39264d;--purple:#a855f7;--violet:#7c3aed;--pink:#e879f9;--cyan:#67e8f9;--text:#f8f3ff;--muted:#ad9dbd;--green:#5ee6a8;--shadow:0 18px 55px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -10%,#48146b88 0,transparent 38%),radial-gradient(ellipse at 8% 70%,#25104b88 0,transparent 34%),linear-gradient(140deg,#080610,#0c0817 52%,#080611);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.33;background-image:radial-gradient(#ead7ff 1px,transparent 1.5px),radial-gradient(#a855f7 1px,transparent 1.5px);background-size:91px 91px,147px 147px;background-position:0 0,47px 33px;mask-image:linear-gradient(to bottom,#000,transparent 92%)}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #d8b4fe;outline-offset:2px}.hidden{display:none!important}
+/* opening transition */
+.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 42%,#42136b 0,#170b29 38%,#080610 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .55s ease,visibility .55s ease}.splash.gone{opacity:0;visibility:hidden}.splash-mark{width:94px;height:94px;border:1px solid #d8b4fe;border-radius:29px;display:grid;place-items:center;font-size:58px;font-weight:900;background:linear-gradient(145deg,#c026d3,#581c87 68%,#160b2a);box-shadow:0 0 25px #c026d3,0 0 95px #9333ea88;animation:bob 2.2s ease-in-out infinite}.splash h1{font-size:31px;letter-spacing:.14em;margin:22px 0 0}.splash h1 span{color:#d8b4fe}.splash p{color:#c6b1d9;font-size:13px}.loadbar{width:180px;height:4px;border-radius:9px;background:#332044;overflow:hidden;margin:13px}.loadbar i{display:block;width:35%;height:100%;background:linear-gradient(90deg,#a855f7,#f0abfc);box-shadow:0 0 12px #d8b4fe;animation:loading 1.3s ease-in-out infinite}.splash small{font-size:9px;letter-spacing:.2em;color:#9985ad}@keyframes loading{to{transform:translateX(190px)}}@keyframes bob{50%{transform:translateY(-8px)}}
+/* permission gate */
+.gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#32104fdd,#080610 73%)}.gate-card{width:min(440px,100%);border:1px solid #74439b;border-radius:25px;padding:30px 25px;text-align:center;background:linear-gradient(155deg,#1e1230f2,#0e0918f5);box-shadow:0 0 0 1px #ffffff08,0 18px 80px #000b,0 0 55px #9333ea22;animation:gateIn .45s ease-out}.gate-logo{width:66px;height:66px;margin:0 auto 18px;border-radius:21px;display:grid;place-items:center;font-size:40px;font-weight:900;background:linear-gradient(145deg,#c026d3,#581c87);box-shadow:0 0 32px #a855f799}.gate-card .eyebrow{font-size:10px;letter-spacing:.2em;color:#c49ade}.gate-card h2{font-size:26px;margin:12px 0 8px}.gate-card p{color:#b9a9c9;font-size:13px;line-height:1.65;margin:0 0 22px}.gate-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}.gate-actions button{border-radius:13px;padding:13px;font-weight:700}.yes-btn{border:0;background:linear-gradient(115deg,#a855f7,#7c3aed);box-shadow:0 8px 24px #9333ea55}.no-btn{border:1px solid #634771;background:#1b1325;color:#cbbad8}.gate-foot{font-size:10px;color:#806b91;margin-top:19px}@keyframes gateIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+/* app layout */
+.app{position:relative;z-index:1;min-height:100vh;padding:22px 22px 112px;max-width:1180px;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 auto 22px}.brand{display:flex;align-items:center;gap:11px}.brand-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:28px;font-weight:900;background:linear-gradient(145deg,#c026d3,#581c87);border:1px solid #c084fc;box-shadow:0 0 22px #9333ea66}.brand-name{font-size:17px;font-weight:850;letter-spacing:.08em}.brand-name span{color:#d8b4fe}.brand-sub{font-size:9px;letter-spacing:.16em;color:#9e8cad;margin-top:3px}.top-actions{display:flex;align-items:center;gap:8px}.version{border:1px solid #563573;border-radius:99px;padding:8px 12px;color:#dec0ff;font-size:10px;background:#1a1027}.icon-btn{width:38px;height:38px;border:1px solid #4a315f;border-radius:12px;background:#160e23;color:#e6d5f5;font-size:17px}.screen{display:none;animation:screenIn .3s ease}.screen.active{display:block}@keyframes screenIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:9px;letter-spacing:.2em;color:#bd8de0;font-weight:800}.page-title{font-size:clamp(25px,5vw,38px);letter-spacing:-.04em;margin:7px 0 5px}.page-title span{color:#d2a4fa;text-shadow:0 0 23px #a855f755}.subtext{font-size:13px;color:var(--muted);margin:0;line-height:1.6}.hero{position:relative;overflow:hidden;min-height:280px;border:1px solid #634080;border-radius:25px;padding:30px 33px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(112deg,#20102fef 0%,#130c20ed 58%,#28103bcf 100%);box-shadow:var(--shadow),inset 0 0 45px #a855f70c}.hero:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #c084fc22;border-radius:50%;right:-100px;top:-210px;box-shadow:0 0 0 24px #c084fc08,0 0 0 50px #c084fc06}.hero-copy{position:relative;z-index:2;max-width:57%}.hero-chip{display:inline-flex;gap:8px;align-items:center;color:#d5b0ed;background:#35194c88;border:1px solid #653d83;border-radius:30px;padding:7px 11px;font-size:9px;letter-spacing:.12em}.hero-chip i{width:6px;height:6px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 9px #6ee7b7}.hero h2{font-size:clamp(28px,4.8vw,46px);line-height:1.12;letter-spacing:-.045em;margin:17px 0 12px}.hero h2 em{font-style:normal;color:#d7a4fa}.hero p{font-size:13px;color:#bcaec9;line-height:1.6}.primary-btn{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(110deg,#b44df0,#7c3aed);box-shadow:0 8px 23px #9333ea44;color:#fff;font-weight:750;font-size:12px}.primary-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.secondary-btn{border:1px solid #5c3b77;border-radius:11px;padding:10px 13px;background:#1a1126;color:#e5d4f4;font-size:11px;font-weight:650}.hero-visual{position:relative;width:230px;height:205px;display:grid;place-items:center;flex:none}.orb{position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fae8ff,#c084fc 22%,#7e22ce 52%,#170a2b 80%);box-shadow:0 0 24px #c084fc,0 0 65px #9333ea88,inset -14px -17px 25px #10051e}.orb:after{content:"";position:absolute;inset:-15px;border:1px solid #d8b4fe99;border-radius:50%;box-shadow:0 0 28px #a855f755}.orb b{font-size:56px;text-shadow:0 0 17px white}.orb-ring{position:absolute;width:210px;height:63px;border:1px solid #c084fcaa;border-radius:50%;transform:rotate(-23deg);box-shadow:0 0 15px #9333ea66}.orb-ring.two{transform:rotate(57deg);width:185px;height:54px;border-color:#67e8f988}.float-tag{position:absolute;font-size:9px;color:#e7cefa;background:#170e25dd;border:1px solid #57356f;border-radius:9px;padding:7px 10px}.float-tag.top{top:3px;right:-2px}.float-tag.bottom{bottom:1px;left:0}.float-tag strong{color:#a7f3d0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h3{font-size:17px;margin:5px 0 0}.muted-small{font-size:10px;color:#887a96}.mode-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.mode-card{border:1px solid #342445;border-radius:14px;background:linear-gradient(150deg,#171022,#100b19);text-align:left;padding:13px 10px;min-height:100px;transition:.2s}.mode-card:hover,.mode-card.selected{border-color:#ae69e8;box-shadow:0 0 20px #9333ea22;background:linear-gradient(145deg,#32164b,#171022)}.mode-emoji{font-size:20px;display:block;margin-bottom:8px}.mode-card b{display:block;font-size:10px}.mode-card small{display:block;font-size:8px;color:#a898b5;margin-top:4px;line-height:1.4}.notice{font-size:9px;color:#847590;line-height:1.5;margin:10px 2px 0}
+.card{background:linear-gradient(145deg,#171022ed,#100b19ed);border:1px solid #39274c;border-radius:20px;box-shadow:var(--shadow)}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:19px}.quick-card{padding:17px;border:1px solid #39274c;border-radius:16px;background:#120d1d;color:var(--text);text-align:left}.quick-card:hover{border-color:#a855f7;transform:translateY(-2px)}.quick-card .q-icon{font-size:23px;color:#d8b4fe;display:block;margin-bottom:9px}.quick-card b{font-size:12px;display:block}.quick-card small{color:#9687a4;font-size:10px;display:block;margin-top:4px}
+/* chat */
+.chat-card{overflow:hidden}.chat-head{padding:15px 17px;border-bottom:1px solid #30203e;display:flex;align-items:center;justify-content:space-between;gap:12px}.chat-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:750}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}.chat-head small{display:block;color:#94839f;font-weight:400;font-size:9px;margin-top:4px}.chat-actions{display:flex;gap:7px}.mini-btn{border:1px solid #4b345e;border-radius:9px;background:#1b1326;padding:8px 10px;font-size:10px;color:#d9c9e7}.messages{height:310px;overflow-y:auto;padding:17px;display:flex;flex-direction:column;gap:13px}.message{display:flex;gap:9px;align-items:flex-start;max-width:91%}.message.user{align-self:flex-end;flex-direction:row-reverse}.avatar{width:28px;height:28px;flex:none;border-radius:9px;background:linear-gradient(140deg,#b64af0,#5b21b6);display:grid;place-items:center;font-size:13px;font-weight:900}.message.user .avatar{background:#30213f}.bubble{white-space:pre-wrap;line-height:1.6;padding:10px 13px;border:1px solid #39254b;background:#1a1226;border-radius:5px 14px 14px 14px;font-size:12px;color:#eee4f8;overflow-wrap:anywhere}.message.user .bubble{background:#36204e;border-color:#70439a;border-radius:14px 5px 14px 14px}.bubble img{display:block;max-width:100%;border-radius:10px;margin-top:9px}.source-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.source-list a{color:#d9b4ff;font-size:10px;border:1px solid #654286;border-radius:8px;padding:6px 8px;text-decoration:none}.composer{display:flex;gap:9px;align-items:end;padding:11px 13px;margin:0 13px 7px;border:1px solid #66418a;border-radius:15px;background:#0b0712}.composer textarea{resize:vertical;min-height:40px;max-height:110px;flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;padding:10px 2px;font-size:12px}.composer textarea::placeholder,input::placeholder,textarea::placeholder{color:#877795}.send-btn,.mic-btn{border:1px solid #70449a;border-radius:11px;background:#261238;width:40px;height:40px;font-size:17px;flex:none}.send-btn{background:linear-gradient(135deg,#c026d3,#7c3aed);border:0;box-shadow:0 0 16px #9333ea55}.mic-btn.listening{background:#7f1d1d;border-color:#ef4444;animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px #ef444433}}.composer-foot{display:flex;justify-content:space-between;padding:0 18px 12px;color:#837590;font-size:9px;gap:8px}
+/* web */
+.page-card{padding:22px;margin-top:18px}.search-row{display:flex;gap:9px;margin-top:15px}.text-input,.text-area{width:100%;min-width:0;border:1px solid #4b355f;background:#0c0814;color:#f8f3ff;border-radius:12px;padding:12px 13px;font-size:12px;outline:0}.text-input:focus,.text-area:focus{border-color:#b36bea;box-shadow:0 0 0 3px #9333ea1b}.search-results{white-space:pre-wrap;color:#e8dff0;font-size:12px;line-height:1.75;margin-top:19px}.search-hint{font-size:10px;color:#94849f;line-height:1.6;margin-top:12px}.search-results .source-list{white-space:normal}
+/* camera and photo */
+.media-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.8fr);gap:14px;margin-top:17px}.camera-frame,.photo-frame{position:relative;min-height:270px;overflow:hidden;border:1px dashed #64447c;border-radius:17px;background:radial-gradient(circle at 50% 35%,#32164a,#100b19 72%);display:grid;place-items:center}.camera-frame video,.camera-frame img,.photo-frame img{width:100%;height:100%;max-height:470px;object-fit:contain}.media-placeholder{text-align:center;color:#b9a6ca;padding:30px}.media-placeholder .big-icon{font-size:42px;color:#d8b4fe;display:block;margin-bottom:12px}.media-placeholder b{display:block;font-size:13px}.media-placeholder small{display:block;color:#907f9f;font-size:10px;margin-top:7px}.control-card{padding:17px}.control-title{font-size:10px;letter-spacing:.14em;color:#c59ce1;font-weight:800;margin-bottom:12px}.control-card p{font-size:10px;color:#988aa5;line-height:1.6}.control-stack{display:grid;gap:8px}.control-stack button,.upload-label{width:100%;text-align:center}.divider{height:1px;background:#32213f;margin:15px 0}.status-line{font-size:10px;color:#a998b6;line-height:1.5;margin-top:10px}.upload-label{display:block;border:1px solid #654286;border-radius:10px;padding:11px;background:#21142e;color:#e9d7f8;font-size:11px;cursor:pointer}.upload-label input{display:none}.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 14px}.filter-btn{border:1px solid #463055;border-radius:9px;background:#160f20;padding:8px 5px;font-size:9px;color:#cbb9d8}.filter-btn.active{border-color:#bb78ee;background:#35184c}.range-row{display:grid;gap:5px;margin:10px 0;color:#bcaacb;font-size:10px}.range-row input{width:100%;accent-color:#b56aed}.edit-box{margin-top:15px;padding:18px}.edit-box label{display:block;font-size:11px;color:#cfb6e4;margin-bottom:8px}.edit-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.download-link{font-size:10px;color:#d8b4fe}.disabled{opacity:.45;pointer-events:none}
+/* settings */
+.settings-card{padding:21px;margin-top:17px}.settings-card h3{font-size:16px;margin:0 0 7px}.settings-card p{font-size:10px;color:#9e8eac;line-height:1.6}.setting-field{display:grid;gap:7px;margin-top:15px}.setting-field label{font-size:10px;color:#d5c0e7}.setting-field .text-input{font-size:11px}.settings-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+/* bottom navigation */
+.bottom-nav{position:fixed;z-index:40;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(690px,calc(100% - 22px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:7px;border:1px solid #55366e;border-radius:18px;background:#100a1deF;backdrop-filter:blur(18px);box-shadow:0 12px 45px #000b,0 0 25px #9333ea1a}.tab-btn{border:0;border-radius:12px;padding:9px 3px;background:transparent;color:#a796b6;display:grid;justify-items:center;gap:4px;font-size:9px}.tab-btn .tab-icon{font-size:18px;line-height:1}.tab-btn.active{color:#fff;background:linear-gradient(145deg,#6b21a8aa,#3b076455);box-shadow:inset 0 0 0 1px #a855f766}.footer-note{text-align:center;color:#756783;font-size:9px;padding:26px 0 0}
+@media(min-width:900px){.app{padding-top:30px}.bottom-nav{bottom:18px}.screen{padding-bottom:22px}}
+@media(max-width:760px){.app{padding:14px 13px 110px}.topbar{margin-bottom:16px}.brand-icon{width:37px;height:37px}.brand-name{font-size:15px}.hero{min-height:235px;padding:22px 18px}.hero-copy{max-width:68%}.hero-visual{width:130px;height:160px;margin-right:-11px;transform:scale(.78)}.hero h2{font-size:29px}.hero p{font-size:11px}.mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mode-card{min-height:91px;padding:10px 8px}.mode-card b{font-size:9px}.quick-grid{gap:8px}.quick-card{padding:13px 10px}.quick-card b{font-size:10px}.quick-card small{font-size:9px}.media-layout{grid-template-columns:1fr}.camera-frame,.photo-frame{min-height:230px}.messages{height:300px}.page-card{padding:16px}}
+@media(max-width:400px){.version{display:none}.hero-visual{transform:scale(.64);margin-left:-24px;margin-right:-26px}.hero-copy{max-width:73%}.hero h2{font-size:25px}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tab-btn{font-size:8px}.tab-btn .tab-icon{font-size:16px}.chat-actions .mini-btn{padding:7px 8px;font-size:9px}.composer-foot{font-size:8px}}
+</style>
+</head>
+<body>
+<div id="splash" class="splash"><div class="splash-mark">D</div><h1>DADA <span>AI</span></h1><p>Yapay zekânın en sevecen hâli 💜</p><div class="loadbar"><i></i></div><small>2.4 • SİSTEM BAŞLATILIYOR</small></div>
+
+<div id="permission-gate" class="gate hidden" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-card"><div class="gate-logo">D</div><div class="eyebrow">DADA AI • 2.4</div><h2 id="gate-title">Dada'dan izin aldın mı?</h2><p>DADA AI'ya giriş yapmak için Dada'dan izin aldığını onaylamalısın. 💜</p><div class="gate-actions"><button id="permission-yes" class="yes-btn">Evet, izin aldım</button><button id="permission-no" class="no-btn">Hayır</button></div><div class="gate-foot">Devam etmek için seçim yap.</div></div>
+</div>
+<div id="denied-screen" class="gate hidden"><div class="gate-card"><div class="gate-logo">D</div><div class="eyebrow">DADA AI</div><h2>İzin alınmadı</h2><p>DADA AI'ya giriş yapılmadı. Bu sekmeyi kapatabilirsin.</p><button class="yes-btn" id="exit-tab" style="width:100%">Uygulamadan çık</button></div></div>
+
+<div id="app" class="app hidden">
+  <header class="topbar"><div class="brand"><div class="brand-icon">D</div><div><div class="brand-name">DADA <span>AI</span></div><div class="brand-sub">YAPAY ZEKÂ ASİSTANIN</div></div></div><div class="top-actions"><span class="version">✦ SÜRÜM 2.4</span><button class="icon-btn" id="settings-open" aria-label="Ayarlar">⚙</button></div></header>
+
+  <main>
+    <section class="screen active" id="screen-home">
+      <div class="hero"><div class="hero-copy"><div class="hero-chip"><i></i> YENİ NESİL YAPAY ZEKÂ</div><h2>Merhaba!<br>Ben <em>DADA.</em></h2><p>Bugün birlikte ne keşfediyoruz? Soruların, fikirlerin ve fotoğrafların için buradayım.</p><button class="primary-btn" id="home-to-ai">DADA ile konuş ↗</button></div><div class="hero-visual" aria-hidden="true"><div class="orb-ring"></div><div class="orb-ring two"></div><div class="orb"><b>D</b></div><div class="float-tag top">✧ Akıllı asistan</div><div class="float-tag bottom">AI CORE <strong>ONLINE</strong></div></div></div>
+      <div class="section-head"><div><div class="eyebrow">DADA'NIN MODLARI</div><h3>Yanıt tarzını seç</h3></div><span class="muted-small">6 farklı profil</span></div>
+      <div class="mode-grid mode-grid-home">
+        <button class="mode-card" data-mode="silly"><span class="mode-emoji">🤪</span><b>Salak mod</b><small>Şakacı ve absürt</small></button>
+        <button class="mode-card" data-mode="weak"><span class="mode-emoji">🐣</span><b>Zayıf mod</b><small>Kısa ve basit</small></button>
+        <button class="mode-card selected" data-mode="normal"><span class="mode-emoji">💜</span><b>Normal mod</b><small>Dengeli yanıt</small></button>
+        <button class="mode-card" data-mode="medium"><span class="mode-emoji">⚡</span><b>Orta mod</b><small>Biraz ayrıntılı</small></button>
+        <button class="mode-card" data-mode="high"><span class="mode-emoji">🚀</span><b>Yüksek mod</b><small>Detaylı analiz</small></button>
+        <button class="mode-card" data-mode="ultra"><span class="mode-emoji">🌌</span><b>Ultra high</b><small>En kapsamlı profil</small></button>
+      </div><p class="notice">Modlar aynı Gemini modelinin yanıt tarzını ve ayrıntı seviyesini değiştirir; altı ayrı model değildir.</p>
+      <div class="quick-grid"><button class="quick-card" data-go="ai"><span class="q-icon">✧</span><b>Yapay zekâ</b><small>Sohbete başla</small></button><button class="quick-card" data-go="web"><span class="q-icon">◎</span><b>Web araştırması</b><small>İnternette ara</small></button><button class="quick-card" data-go="camera"><span class="q-icon">▣</span><b>Kamera</b><small>Görüntüyü analiz et</small></button></div>
+      <div class="footer-note">✦ DADA AI 2.4 • Her zaman yanında 💜</div>
+    </section>
+
+    <section class="screen" id="screen-ai">
+      <div class="eyebrow">DADA AI • AKILLI SOHBET</div><h1 class="page-title">Senin için buradayım <span>💜</span></h1><p class="subtext">Mesaj yaz, mikrofonla konuş veya yanıtları sesli dinle.</p>
+      <div class="section-head"><div><div class="eyebrow">AKTİF YANIT PROFİLİ</div><h3 id="mode-label-page">Normal mod</h3></div><span class="muted-small">Ana sayfadan değiştirebilirsin</span></div>
+      <div class="card chat-card"><div class="chat-head"><div class="chat-title"><span class="live-dot"></span><div>DADA ile sohbet<small id="chat-mode-label">Normal mod aktif</small></div></div><div class="chat-actions"><button class="mini-btn" id="voice-toggle">🔊 Sesli yanıt: Kapalı</button><button class="mini-btn" id="clear-chat">Temizle</button></div></div><div id="messages" class="messages" aria-live="polite"><div class="message assistant"><div class="avatar">D</div><div class="bubble">Selam! Ben DADA AI. 💜 Bana yazarak ya da mikrofon düğmesine basarak ulaşabilirsin.</div></div></div><div class="composer"><button id="mic-button" class="mic-btn" title="Sesle yaz">🎙</button><textarea id="prompt" rows="1" placeholder="DADA'ya bir şey sor..." aria-label="Mesajın"></textarea><button id="send" class="send-btn" aria-label="Gönder">➤</button></div><div class="composer-foot"><span id="voice-status">Enter ile gönder • Shift + Enter ile satır</span><span id="api-status">Bağlantı kontrol ediliyor</span></div></div>
+    </section>
+
+    <section class="screen" id="screen-web">
+      <div class="eyebrow">DADA WEB • GOOGLE SEARCH</div><h1 class="page-title">Web'de <span>araştır.</span></h1><p class="subtext">Sorunu yaz; DADA Google Arama desteğiyle web'deki güncel kaynakları tarayıp özetlesin.</p>
+      <div class="card page-card"><div class="control-title">NE ARAŞTIRALIM?</div><div class="search-row"><input id="web-query" class="text-input" placeholder="Örn. Bugünün teknoloji haberleri..."/><button id="web-search-button" class="primary-btn">Ara ↗</button></div><div id="web-results" class="search-results">Arama yaptığında yanıt ve bulunan kaynaklar burada görünecek.</div><div class="search-hint">Not: Web araması için sunucuda geçerli Gemini API anahtarı ve Google Search araç erişimi gerekir.</div></div>
+    </section>
+
+    <section class="screen" id="screen-camera">
+      <div class="eyebrow">DADA VISION • KAMERA</div><h1 class="page-title">Gördüğünü <span>anlayalım.</span></h1><p class="subtext">Kamerayı aç, fotoğraf çek ve DADA'dan görüntüyü açıklamasını iste.</p>
+      <div class="media-layout"><div class="camera-frame"><div id="camera-placeholder" class="media-placeholder"><span class="big-icon">◎</span><b>Kamera henüz açılmadı</b><small>Kamera iznini vererek başlayabilirsin.</small></div><video id="camera-video" autoplay playsinline muted class="hidden"></video><img id="camera-shot" class="hidden" alt="Çekilen fotoğraf"/></div><div class="card control-card"><div class="control-title">KAMERA KONTROLLERİ</div><div class="control-stack"><button class="primary-btn" id="camera-start">◎ Kamerayı aç</button><button class="secondary-btn" id="camera-capture" disabled>Fotoğraf çek</button><label class="upload-label">Galeriden fotoğraf seç<input id="camera-file" type="file" accept="image/*" capture="environment"></label><button class="secondary-btn" id="camera-analyze" disabled>✦ DADA ile analiz et</button></div><div class="status-line" id="camera-status">Kamera kullanımı için tarayıcı izni gerekir. HTTPS veya localhost kullan.</div></div></div>
+      <div class="card edit-box"><label for="camera-prompt">DADA neye dikkat etsin?</label><textarea id="camera-prompt" class="text-area" rows="2">Bu görüntüde neler var? Görünen ayrıntıları Türkçe açıkla.</textarea></div>
+    </section>
+
+    <section class="screen" id="screen-photo">
+      <div class="eyebrow">DADA CREATIVE LAB</div><h1 class="page-title">Fotoğraf <span>stüdyosu.</span></h1><p class="subtext">Fotoğraf yükle, efektleri dene veya DADA'dan yapay zekâyla düzenlemesini iste.</p>
+      <div class="media-layout"><div class="photo-frame"><div id="photo-placeholder" class="media-placeholder"><span class="big-icon">✧</span><b>Fotoğrafını ekle</b><small>Efektleri görmek için bir görsel seç.</small></div><img id="photo-preview" class="hidden" alt="Fotoğraf önizlemesi"/><img id="photo-result" class="hidden" alt="DADA tarafından düzenlenmiş fotoğraf"/></div><div class="card control-card"><div class="control-title">FOTOĞRAF EKLE</div><label class="upload-label">Galeriden seç<input id="photo-file" type="file" accept="image/*"></label><div class="divider"></div><div class="control-title">HAZIR EFEKTLER</div><div class="filters"><button class="filter-btn active" data-filter="none">Orijinal</button><button class="filter-btn" data-filter="vivid">Canlı</button><button class="filter-btn" data-filter="warm">Sıcak</button><button class="filter-btn" data-filter="cool">Soğuk</button><button class="filter-btn" data-filter="mono">S/B</button><button class="filter-btn" data-filter="cinema">Sinema</button></div><label class="range-row">Parlaklık <output id="brightness-value">100%</output><input id="brightness" type="range" min="50" max="150" value="100"></label><label class="range-row">Kontrast <output id="contrast-value">100%</output><input id="contrast" type="range" min="50" max="160" value="100"></label><label class="range-row">Doygunluk <output id="saturation-value">100%</output><input id="saturation" type="range" min="0" max="180" value="100"></label></div></div>
+      <div class="card edit-box"><label for="edit-prompt">DADA fotoğrafı nasıl düzenlesin?</label><textarea id="edit-prompt" class="text-area" rows="3">Fotoğrafın ışığını, netliğini ve renk dengesini doğal biçimde iyileştir. Ana konuyu, yüzleri ve kişilerin vücut şeklini değiştirme.</textarea><div class="edit-actions"><button class="secondary-btn" id="reset-photo">Efektleri sıfırla</button><button class="primary-btn" id="ai-edit" disabled>✦ AI ile düzenle</button><a id="download-photo" class="download-link hidden" download="dada-ai-duzenlenmis.png">Düzenlenen fotoğrafı indir ↓</a></div><div class="status-line" id="photo-status">Fotoğraf eklediğinde düzenleme seçenekleri etkinleşir.</div></div>
+    </section>
+
+    <section class="screen" id="screen-settings">
+      <div class="eyebrow">DADA AI • AYARLAR</div><h1 class="page-title">Uygulama <span>ayarları.</span></h1><p class="subtext">AI servisinin çalışacağı sunucu adresini belirle.</p>
+      <div class="card settings-card"><h3>Gemini sunucu bağlantısı</h3><p>Uygulamayı kendi sunucunda açıyorsan bu alanı boş bırak. HTML dosyasını doğrudan açtıysan veya Android paketinden kullanıyorsan HTTPS sunucu adresini yaz.</p><div class="setting-field"><label for="api-base">Sunucu adresi</label><input id="api-base" class="text-input" placeholder="https://senin-sunucun.com" autocomplete="url"></div><div class="settings-actions"><button class="primary-btn" id="save-api">Adresi kaydet</button><button class="secondary-btn" id="test-api">Bağlantıyı test et</button></div><div id="settings-status" class="status-line">API anahtarını bu ekrana yazma. Anahtar yalnızca sunucudaki .env dosyasında durmalı.</div></div>
+      <div class="card settings-card"><h3>Gizlilik ve kullanım</h3><p>Sohbet geçmişi bu cihazdaki tarayıcı depolamasında tutulur. Kamera ve mikrofon yalnızca ilgili sayfayı açtığında ve izin verdiğinde kullanılır. İzin vermediğin zaman uygulamanın ilgili özelliği çalışmaz.</p><button class="secondary-btn" id="reset-consent">İzin ekranını yeniden göster</button></div>
+    </section>
+  </main>
+</div>
+
+<nav id="bottom-nav" class="bottom-nav hidden" aria-label="Alt gezinme">
+  <button class="tab-btn active" data-screen="home"><span class="tab-icon">⌂</span>Ana sayfa</button>
+  <button class="tab-btn" data-screen="ai"><span class="tab-icon">✧</span>DADA AI</button>
+  <button class="tab-btn" data-screen="web"><span class="tab-icon">◎</span>Web</button>
+  <button class="tab-btn" data-screen="camera"><span class="tab-icon">▣</span>Kamera</button>
+  <button class="tab-btn" data-screen="photo"><span class="tab-icon">◈</span>Fotoğraf</button>
+</nav>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+  const getStored = (key) => { try { return localStorage.getItem(key) || ""; } catch { return ""; } };
+  const setStored = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+  const MODE_NAMES = { silly:"Salak mod", weak:"Zayıf mod", normal:"Normal mod", medium:"Orta mod", high:"Yüksek mod", ultra:"Ultra high mod" };
+  let currentMode = "normal", voiceReplies = false, recognition = null, listening = false;
+  let chatHistory = [];
+  try { chatHistory = JSON.parse(getStored("dada24-history") || "[]").slice(-30); } catch { chatHistory = []; }
+  let cameraStream = null, cameraImage = null, originalPhoto = null, activeFilter = "none", currentScreen = "home";
+  const FILTERS = { none:"none", vivid:"saturate(1.35) contrast(1.08)", warm:"sepia(.22) saturate(1.2)", cool:"hue-rotate(12deg) saturate(1.12)", mono:"grayscale(1)", cinema:"contrast(1.22) saturate(.82) sepia(.12)" };
+
+  function apiBase() {
+    const saved = getStored("dada24-api-base").trim().replace(/\/$/, "");
+    if (saved) return saved;
+    if (location.protocol === "http:" || location.protocol === "https:") return location.origin;
+    throw new Error("Bu HTML dosyası tek başına açılmış. Gemini, web araması ve AI fotoğraf işlemleri için Ayarlar bölümüne çalışan sunucunun HTTPS adresini gir.");
+  }
+  async function apiPost(path, body) {
+    const base = apiBase();
+    const response = await fetch(`${base}/api${path}`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `Sunucu hatası (${response.status})`);
+    return data;
+  }
+  async function apiGet(path) {
+    const response = await fetch(`${apiBase()}/api${path}`);
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `Sunucu hatası (${response.status})`);
+    return data;
+  }
+  function showScreen(name) {
+    if (currentScreen === "camera" && name !== "camera") stopCamera();
+    currentScreen = name;
+    $$(".screen").forEach(screen => screen.classList.toggle("active", screen.id === `screen-${name}`));
+    $$(".tab-btn").forEach(tab => tab.classList.toggle("active", tab.dataset.screen === name));
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+  function saveHistory() { setStored("dada24-history", JSON.stringify(chatHistory.slice(-30))); }
+  function appendMessage(role, text, sources=[]) {
+    const row = document.createElement("div"); row.className = `message ${role === "user" ? "user" : "assistant"}`;
+    const avatar = document.createElement("div"); avatar.className = "avatar"; avatar.textContent = role === "user" ? "S" : "D";
+    const bubble = document.createElement("div"); bubble.className = "bubble"; bubble.textContent = text;
+    if (sources.length) {
+      const list = document.createElement("div"); list.className = "source-list";
+      sources.forEach(source => { try { const url = new URL(source.url); if (!/^https?:$/.test(url.protocol)) return; const a = document.createElement("a"); a.href = url.href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = source.title || url.hostname; list.append(a); } catch {} });
+      if (list.childElementCount) bubble.append(list);
+    }
+    row.append(avatar,bubble); $("#messages").append(row); $("#messages").scrollTop = $("#messages").scrollHeight; return bubble;
+  }
+  function renderHistory() {
+    if (!chatHistory.length) return;
+    $("#messages").replaceChildren();
+    chatHistory.slice(-30).forEach(item => appendMessage(item.role,item.text));
+  }
+  async function sendChat() {
+    const field = $("#prompt"), send = $("#send"), text = field.value.trim();
+    if (!text || send.disabled) return;
+    field.value = ""; appendMessage("user",text); chatHistory.push({role:"user",text}); saveHistory();
+    const pending = appendMessage("model","DADA düşünüyor…"); send.disabled = true;
+    try {
+      const data = await apiPost("/chat",{messages:chatHistory,mode:currentMode,webSearch:false});
+      pending.textContent = data.answer; chatHistory.push({role:"model",text:data.answer}); saveHistory();
+      if (voiceReplies) speak(data.answer);
+    } catch (error) { pending.textContent = `Bağlantı hatası: ${error.message}`; }
+    finally { send.disabled = false; field.focus(); }
+  }
+  function speak(text) {
+    if (!("speechSynthesis" in window)) { $("#voice-status").textContent = "Bu cihaz sesli yanıtı desteklemiyor."; return; }
+    window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(String(text).slice(0,4500)); utterance.lang="tr-TR"; utterance.rate=1; utterance.pitch=1;
+    const trVoice = window.speechSynthesis.getVoices().find(v => v.lang?.toLowerCase().startsWith("tr")); if (trVoice) utterance.voice = trVoice;
+    window.speechSynthesis.speak(utterance);
+  }
+  function startListening() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) { $("#voice-status").textContent = "Sesle yazma bu tarayıcıda desteklenmiyor. Android Chrome ile dene."; return; }
+    if (listening) { recognition?.stop(); return; }
+    recognition = new SpeechRecognition(); recognition.lang="tr-TR"; recognition.interimResults=true; recognition.continuous=false; listening=true;
+    $("#mic-button").classList.add("listening"); $("#voice-status").textContent="Seni dinliyorum…";
+    recognition.onresult = event => { let transcript=""; for(let i=event.resultIndex;i<event.results.length;i++) transcript += event.results[i][0].transcript; $("#prompt").value=transcript; };
+    recognition.onerror = event => { $("#voice-status").textContent=`Mikrofon: ${event.error}`; };
+    recognition.onend = () => { listening=false; $("#mic-button").classList.remove("listening"); $("#voice-status").textContent="Konuşma tamamlandı"; $("#prompt").focus(); };
+    try { recognition.start(); } catch(error) { listening=false; $("#voice-status").textContent=error.message; }
+  }
+  function stopCamera() {
+    if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream=null; const video=$("#camera-video"); if(video) video.srcObject=null;
+  }
+  async function startCamera() {
+    if (!navigator.mediaDevices?.getUserMedia) { $("#camera-status").textContent="Bu tarayıcı kamera erişimini desteklemiyor. Galeriden fotoğraf seçebilirsin."; return; }
+    try {
+      stopCamera(); cameraImage=null; $("#camera-shot").classList.add("hidden"); $("#camera-placeholder").classList.add("hidden");
+      cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+      const video=$("#camera-video"); video.srcObject=cameraStream; video.classList.remove("hidden"); $("#camera-capture").disabled=false; $("#camera-status").textContent="Kamera açık. Fotoğraf çekebilirsin.";
+    } catch(error) { $("#camera-status").textContent=`Kamera açılamadı: ${error.message}. HTTPS/localhost ve kamera iznini kontrol et.`; $("#camera-placeholder").classList.remove("hidden"); }
+  }
+  function setCameraImage(dataUrl) {
+    cameraImage=dataUrl; const img=$("#camera-shot"); img.src=dataUrl; img.classList.remove("hidden"); $("#camera-video").classList.add("hidden"); $("#camera-placeholder").classList.add("hidden"); $("#camera-analyze").disabled=false; stopCamera(); $("#camera-status").textContent="Fotoğraf hazır. DADA ile analiz edebilirsin.";
+  }
+  async function analyzeCamera() {
+    if (!cameraImage) return; const button=$("#camera-analyze"); button.disabled=true; $("#camera-status").textContent="DADA görüntüyü inceliyor…";
+    try { const data=await apiPost("/analyze",{image:cameraImage,prompt:$("#camera-prompt").value.trim() || "Bu görüntüde neler var?"}); showScreen("ai"); appendMessage("model",`📷 Kamera analizi:\n${data.answer}`); }
+    catch(error) { $("#camera-status").textContent=`Analiz başarısız: ${error.message}`; }
+    finally { button.disabled=false; }
+  }
+  function setPhoto(dataUrl) {
+    originalPhoto=dataUrl; $("#photo-preview").src=dataUrl; $("#photo-preview").classList.remove("hidden"); $("#photo-result").classList.add("hidden"); $("#photo-placeholder").classList.add("hidden"); $("#ai-edit").disabled=false; $("#download-photo").classList.add("hidden"); applyFilter(); $("#photo-status").textContent="Fotoğraf yüklendi. Efekt seçebilir veya AI ile düzenleyebilirsin.";
+  }
+  function applyFilter() {
+    const b=Number($("#brightness").value), c=Number($("#contrast").value), s=Number($("#saturation").value);
+    $("#brightness-value").textContent=`${b}%`; $("#contrast-value").textContent=`${c}%`; $("#saturation-value").textContent=`${s}%`;
+    if(originalPhoto) $("#photo-preview").style.filter=`${FILTERS[activeFilter]} brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+  }
+  function filteredPhotoData() {
+    return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement("canvas");canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);const ctx=canvas.getContext("2d");const b=Number($("#brightness").value),c=Number($("#contrast").value),s=Number($("#saturation").value);ctx.filter=`${FILTERS[activeFilter]} brightness(${b}%) contrast(${c}%) saturate(${s}%)`;ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.88));};img.onerror=()=>reject(new Error("Fotoğraf hazırlanamadı."));img.src=originalPhoto;});
+  }
+  function fileToDataUrl(file, callback) { if(!file?.type.startsWith("image/")){callback(null);return;} const reader=new FileReader();reader.onload=()=>callback(reader.result);reader.onerror=()=>callback(null);reader.readAsDataURL(file); }
+  async function editPhoto() {
+    if(!originalPhoto)return;const button=$("#ai-edit");button.disabled=true;$("#photo-status").textContent="DADA fotoğrafını yapay zekâyla düzenliyor…";
+    try { const image=await filteredPhotoData();const prompt=$("#edit-prompt").value.trim()||"Fotoğrafı doğal ve profesyonel şekilde iyileştir.";const data=await apiPost("/edit-image",{image,prompt});const result=$("#photo-result");result.src=data.image;result.classList.remove("hidden");$("#photo-preview").classList.add("hidden");const link=$("#download-photo");link.href=data.image;link.classList.remove("hidden");$("#photo-status").textContent=data.explanation||"Düzenleme tamamlandı."; }
+    catch(error){$("#photo-status").textContent=`AI düzenleme hatası: ${error.message}`;}
+    finally{button.disabled=false;}
+  }
+  async function searchWeb() {
+    const query=$("#web-query").value.trim(); if(!query)return;const button=$("#web-search-button"),results=$("#web-results");button.disabled=true;results.textContent="DADA web'de araştırıyor…";
+    try { const data=await apiPost("/chat",{messages:[{role:"user",text:`Web'de araştır: ${query}. Güncel bilgileri özetle ve kaynakları belirt.`}],mode:"high",webSearch:true});results.textContent=data.answer; if(data.sources?.length){const list=document.createElement("div");list.className="source-list";data.sources.forEach(source=>{try{const url=new URL(source.url);if(!/^https?:$/.test(url.protocol))return;const a=document.createElement("a");a.href=url.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=source.title||url.hostname;list.append(a);}catch{}});results.append(list);} }
+    catch(error){results.textContent=`Web araması yapılamadı: ${error.message}`;}
+    finally{button.disabled=false;}
+  }
+
+  // The consent question is deliberately shown on every fresh page load.
+  window.addEventListener("load",()=>setTimeout(()=>{$("#splash").classList.add("gone");$("#permission-gate").classList.remove("hidden");},1250));
+  $("#permission-yes").addEventListener("click",()=>{$("#permission-gate").classList.add("hidden");$("#app").classList.remove("hidden");$("#bottom-nav").classList.remove("hidden");renderHistory();checkApi();});
+  function exitApp(){try{window.close();}catch{};$("#permission-gate").classList.add("hidden");$("#denied-screen").classList.remove("hidden");setTimeout(()=>{try{window.location.replace("about:blank");}catch{}},900);}
+  $("#permission-no").addEventListener("click",exitApp);$("#exit-tab").addEventListener("click",()=>{try{window.close();}catch{};try{window.location.replace("about:blank");}catch{}});
+
+  $$(".tab-btn").forEach(button=>button.addEventListener("click",()=>showScreen(button.dataset.screen)));
+  $$('[data-go]').forEach(button=>button.addEventListener("click",()=>showScreen(button.dataset.go)));
+  $("#home-to-ai").addEventListener("click",()=>showScreen("ai"));
+  $("#settings-open").addEventListener("click",()=>{ $("#api-base").value=getStored("dada24-api-base");showScreen("settings"); });
+  $("#reset-consent").addEventListener("click",()=>{ $("#app").classList.add("hidden");$("#bottom-nav").classList.add("hidden");$("#permission-gate").classList.remove("hidden"); });
+  $$(".mode-card").forEach(button=>button.addEventListener("click",()=>{currentMode=button.dataset.mode;$$(".mode-card").forEach(item=>item.classList.toggle("selected",item.dataset.mode===currentMode));$("#mode-label-page").textContent=MODE_NAMES[currentMode];$("#chat-mode-label").textContent=`${MODE_NAMES[currentMode]} aktif`;}));
+  $("#send").addEventListener("click",sendChat);$("#prompt").addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendChat();}});
+  $("#clear-chat").addEventListener("click",()=>{chatHistory=[];saveHistory();$("#messages").replaceChildren();appendMessage("model","Sohbet temizlendi. Yeni bir başlangıç yapalım! 💜");});
+  $("#voice-toggle").addEventListener("click",()=>{voiceReplies=!voiceReplies;$("#voice-toggle").textContent=voiceReplies?"🔊 Sesli yanıt: Açık":"🔊 Sesli yanıt: Kapalı";if(!voiceReplies&&window.speechSynthesis)window.speechSynthesis.cancel();});
+  $("#mic-button").addEventListener("click",startListening);
+  $("#web-search-button").addEventListener("click",searchWeb);$("#web-query").addEventListener("keydown",event=>{if(event.key==="Enter")searchWeb();});
+  $("#camera-start").addEventListener("click",startCamera);$("#camera-capture").addEventListener("click",()=>{const video=$("#camera-video");if(!video.videoWidth)return;const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext("2d").drawImage(video,0,0);setCameraImage(canvas.toDataURL("image/jpeg",.88));});$("#camera-analyze").addEventListener("click",analyzeCamera);
+  $("#camera-file").addEventListener("change",event=>{const file=event.target.files?.[0];if(file)fileToDataUrl(file,data=>{if(data)setCameraImage(data);else $("#camera-status").textContent="Fotoğraf okunamadı.";});});
+  $("#photo-file").addEventListener("change",event=>{const file=event.target.files?.[0];if(file)fileToDataUrl(file,data=>{if(data)setPhoto(data);else $("#photo-status").textContent="Fotoğraf okunamadı.";});});
+  $$(".filter-btn").forEach(button=>button.addEventListener("click",()=>{activeFilter=button.dataset.filter;$$(".filter-btn").forEach(item=>item.classList.toggle("active",item===button));applyFilter();}));
+  ["brightness","contrast","saturation"].forEach(id=>$("#"+id).addEventListener("input",applyFilter));
+  $("#reset-photo").addEventListener("click",()=>{activeFilter="none";["brightness","contrast","saturation"].forEach(id=>$("#"+id).value=100);$$(".filter-btn").forEach(item=>item.classList.toggle("active",item.dataset.filter==="none"));applyFilter();});
+  $("#ai-edit").addEventListener("click",editPhoto);
+  $("#save-api").addEventListener("click",()=>{const value=$("#api-base").value.trim().replace(/\/$/,"");if(value&&!/^https?:\/\//i.test(value)){ $("#settings-status").textContent="Adres https:// veya http:// ile başlamalı.";return;}setStored("dada24-api-base",value);$("#settings-status").textContent="Sunucu adresi bu cihaza kaydedildi.";});
+  $("#test-api").addEventListener("click",async()=>{ $("#settings-status").textContent="Bağlantı test ediliyor…";try{const data=await apiGet("/health");$("#settings-status").textContent=data.configured?`Bağlantı başarılı. Sohbet modeli: ${data.chatModel}. Görüntü modeli: ${data.imageModel}.`:"Sunucuya ulaşıldı ancak Gemini API anahtarı sunucuda ayarlanmamış.";}catch(error){$("#settings-status").textContent=`Bağlantı hatası: ${error.message}`;}});
+  async function checkApi(){try{const data=await apiGet("/health");$("#api-status").textContent=data.configured?"Gemini bağlantısı hazır":"Gemini API anahtarı eksik";}catch(error){$("#api-status").textContent="Sunucu bağlantısı kurulamadı";}}
+})();
+</script>
+</body>
+</html>
